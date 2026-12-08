@@ -18,7 +18,7 @@ Each entry is one commit, or a few when it spans both apps; no commit breaks pro
 ## [RM-020] Locking the phone keeps your chats
 - **Goal:** locking the screen or switching apps for a moment doesn't end your private chats (TD-010).
 - **Scope:** depends on RM-018, which touches the same reconnection code.
-- **Open questions:** whether a short grace period is allowed, since it bends "the id lives while the tab is open"; how long; what happens to messages sent meanwhile, which the server never stores. Decided when starting.
+- **Open questions:** whether a short grace period is allowed, since it bends "the id lives while the tab is open"; how long; what happens to messages sent meanwhile, which the server never stores. Decided when starting. Recommended by the product audit (2026-11-12), not yet accepted: a two-minute grace in which the frozen tab keeps a secret token in memory and comes back with the same id and chats; the other side sees "away" instead of "left"; nothing sent meanwhile is stored, it stays with one check. This would also keep the id after a network cut, but not after a deploy.
 - **Done when:** a phone locked for less than the agreed time comes back to its chats, the product vision states the rule, and TD-010 is closed.
 - **Date:** 2026-11-11 · **Status:** Open
 

@@ -30,3 +30,15 @@ Instead of dropping a tab that falls far behind on files, stop sending it files 
 
 ## [WL-027] Files waiting to send
 Show that picked files are still queued (e.g. "3 files waiting") while RM-019's queue paces them at one every 2 seconds, so ten photos don't look stuck. Tried on `/design` first.
+
+## [WL-028] A new message shows in the tab title
+When the page is in a background browser tab, a new message changes nothing you can see: the unread count grows in the list only. Show the count in the tab title (and maybe a soft sound).
+
+## [WL-029] Reloading keeps you in the chat
+The address goes back to `/` once you are in, so reloading a private chat loses its link and the other side sees "left". Keep the chat's address so a reload can ask to come back. Related to RM-020.
+
+## [WL-030] CI starts the image
+The CI builds the production image but never runs it. A short step that starts it and asks for `/api/health` and `/` would catch an image that builds but does not serve.
+
+## [WL-031] A README for someone reviewing the code
+A "Design decisions" section in the root README (no database on purpose, one mailbox per tab and slow tabs dropped, the 128 MiB budget for files, replies by sequence number, one container without CORS), each linked to its code, and a Mermaid diagram of the concurrency model in `apps/api/README.md` above "Code layout", with the lock order under it. The numbers come from RM-021.
