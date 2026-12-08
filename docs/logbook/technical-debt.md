@@ -65,9 +65,9 @@ and is deleted from here.
 ## [TD-023] Some texts say what the app does not do
 - **Location:** `apps/web/src/app/i18n/en.json`, `apps/web/src/app/i18n/es.json` (`room.private.note`, `room.group.note`, `room.disconnected`)
 - **Risk:** 4/10
-- **Problem:** the private card says "Messages vanish when one of you leaves" while the bar under it says "Luis left. You can still read this chat."; the group card says messages vanish when everyone leaves, yet each tab keeps its copy until it closes. After a server restart the page says "your network failed or was too slow", and Reconnect then drops every group with its history under "Nothing to open".
+- **Problem:** the private card says "Messages vanish when one of you leaves" while the bar under it says "Luis left. You can still read this chat."; the group card says messages vanish when everyone leaves, yet each tab keeps its copy until it closes. After a server restart the page says "your network failed or was too slow", and Reconnect then drops every group with its history under "Nothing to open". "Nothing is stored" does not say who stores nothing, "private" reads as encrypted when the server sees every message pass, the README has no word on what the app does not protect, and sending photos "in their original quality" does not say their metadata (location included) goes with them.
 - **Future impact:** the product's one promise reads as false at the exact moment someone tests it.
-- **Suggestion:** reword once the wording of the promise is decided; no code beyond the two i18n files.
+- **Suggestion:** reword once the wording of the promise is decided ("The server stores nothing" was the audit's proposal); no code beyond the two i18n files, plus a short "what it does not protect" section in the README.
 - **Date:** 2026-11-12 · **Status:** Open
 
 ## [TD-024] The chat does not stay at the bottom when a photo loads or a reply is open
